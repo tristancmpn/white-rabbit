@@ -25,10 +25,43 @@
   const SIGNATURE = "Je t'aime. <span>♡</span>";
   // La liste qui s'ouvre quand on touche le lien dans la lettre.
   const LOVE_LIST = [
-    "[à compléter]",
-    "[à compléter]",
-    "[à compléter]"
+    "Ta façon de lever les yeux au ciel quand je te fais un compliment.",
+    "Ton rire quand on dit un truc débile.",
+    "Tes caresses dans mes cheveux avant de dormir.",
+    "Quand on critique les gens ensemble.",
+    "Quand tu me dis que tu m'aimes.",
+    "Quand tu es toute contente et excitée en me voyant.",
+    "Quand tu m'envoies plein de TikToks alors qu'on est censés dormir.",
+    "Tes messages le matin.",
+    "Ta façon de me motiver.",
+    "Quand tu me fais des bisous partout.",
+    "Les petits cadeaux que tu me fais tout le temps.",
+    "Quand tu portes mes habits.",
+    "Ton écriture.",
+    "Quand tu me lis des histoires.",
+    "Quand on fait « ewwww ».",
+    "Que tu ne me critiques pas quand j'agis comme un enfant (même si, au fond, un peu).",
+    "Ta façon de me comprendre.",
+    "Ta tête de canaillon.",
+    "Que tu adores le canaillon train.",
+    "Quand on gossip.",
+    "Quand tu me prépares le petit-déj ou le goûter.",
+    "Que tu aimes les animaux.",
+    "Quand tu tapes des pieds ou que tu sautilles parce que tu es contente.",
+    "Ta tête au réveil, avec tes cheveux en pétard.",
+    "Te faire rire.",
+    "Quand tu cours pour venir vers moi.",
+    "(Parfois) quand tu t'endors au milieu d'une conversation.",
+    "Quand tu fais semblant de ne pas dormir.",
+    "Quand on parle de caca.",
+    "Quand je conduis et que tu me réponds ce qui me fait plaisir, alors que tu n'as aucune idée de la réponse.",
+    "Les phrases que nous seuls comprenons.",
+    "Ta petite danse quand tu manges alors que tu avais faim.",
+    "Quand tu dis « ishk ».",
+    "Quand tu dis « gnocchis » ou « Narbonne ».",
+    "Ta tête énervée quand je te donne un surnom que tu n'aimes pas."
   ];
+  const LOVE_MORE = "Et bien d'autres encore…";
 
   const TICKETS = [
     { id: "SH", cls: "ticket-sh", kicker: "DESTINATION 01", park: "Shanghai", sub: "Disneyland", local: "上海迪士尼乐园",
@@ -704,7 +737,7 @@
      ===================================================================== */
   function renderLetter() {
     $("letterLines").innerHTML = LETTER.map(l => `<p class="letter-line">${l.replace("({{liste}})", '<span class="nw">(<button class="love-link" id="loveLink">en voici quelques-unes</button>)</span>').replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</p>`).join("");
-    $("loveLink").onclick = () => modal("Ce que j'aime chez toi", `<ul class="love-list">${LOVE_LIST.map(x => `<li>${x.replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</li>`).join("")}</ul>`, [{ label: "Revenir à la lettre", primary: true }], "UNE PETITE LISTE");
+    $("loveLink").onclick = () => modal("Ce que j'aime chez toi", `<ul class="love-list">${LOVE_LIST.map(x => `<li>${x.replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</li>`).join("")}</ul><p class="love-more">${LOVE_MORE}</p>`, [{ label: "Revenir à la lettre", primary: true }], "UNE PETITE LISTE");
     $("letterSignature").innerHTML = SIGNATURE;
     $("letterContinue").classList.remove("hidden"); $("letterRabbit").classList.add("hidden"); $("followButton").classList.add("hidden");
     $("letterRabbit").classList.remove("run");
