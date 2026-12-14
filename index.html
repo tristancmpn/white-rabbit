@@ -8,7 +8,7 @@
   <meta property="og:title" content="The White Rabbit">
   <meta property="og:description" content="Il paraît qu'un lapin blanc est très en retard…">
   <title>The White Rabbit</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <!-- Symboles SVG réutilisés partout (lapin, filtre « trait dessiné à la main ») -->
@@ -43,10 +43,10 @@
 
   <main id="game" class="game-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">✳</span><span>THE WHITE RABBIT</span></div>
+      <div class="brand"><span class="brand-mark"><svg class="star-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4M15.7 4.3L4.3 15.7"/></svg></span><span>THE WHITE RABBIT</span></div>
       <div class="top-actions">
-        <button class="quiet-button" id="soundToggle" aria-label="Activer ou couper les sons">♫ <span>Son</span></button>
-        <button class="quiet-button" id="restartButton" aria-label="Recommencer">↺ <span>Recommencer</span></button>
+        <button class="quiet-button" id="soundToggle" aria-label="Activer ou couper les sons">♫︎ <span>Son</span></button>
+        <button class="quiet-button" id="restartButton" aria-label="Recommencer">↺︎ <span>Recommencer</span></button>
       </div>
     </header>
 
@@ -55,7 +55,7 @@
       <div class="start-art" aria-hidden="true">
         <div class="moon"></div><div class="start-window"></div>
         <svg class="start-rabbit-svg" viewBox="0 0 180 260"><use href="#rabbit"/></svg>
-        <div class="start-plant plant-a">♧</div><div class="start-plant plant-b">♧</div>
+        <div class="start-plant plant-a">♧︎</div><div class="start-plant plant-b">♧︎</div>
       </div>
       <div class="start-copy">
         <p class="eyebrow">UNE PETITE AVENTURE POUR</p>
@@ -69,7 +69,7 @@
     <!-- LETTRE -->
     <section id="letterScreen" class="letter-screen hidden">
       <div class="letter-paper">
-        <div class="paper-stamp">✳</div>
+        <div class="paper-stamp"><svg class="star-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4M15.7 4.3L4.3 15.7"/></svg></div>
         <p class="eyebrow">QUELQUES MOTS POUR TOI</p>
         <h2>Amour,</h2>
         <div id="letterLines" class="letter-lines"></div>
@@ -145,6 +145,6 @@
       </section>
     </div>
   </main>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
     "Il a de grandes oreilles, un gilet, et il connaît le chemin.",
     "N'aie pas peur de le suivre : au bout, c'est moi qui t'attends."
   ];
-  const SIGNATURE = "Je t'aime. <span>♡</span>";
+  const SIGNATURE = "Je t'aime. <span>♡︎</span>";
   // La liste qui s'ouvre quand on touche le lien dans la lettre.
   const LOVE_LIST = [
     "Ta façon de lever les yeux au ciel quand je te fais un compliment.",
@@ -799,7 +799,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
   $("envelopeButton").onclick = () => { if (!S.f.envelopeOpen) openEnvelope(false); };
   $("printButton").onclick = () => window.print();
-  $("soundToggle").onclick = () => { sound = !sound; $("soundToggle").innerHTML = sound ? "♫ <span>Son</span>" : "♪ <span>Muet</span>"; };
+  $("soundToggle").onclick = () => { sound = !sound; $("soundToggle").innerHTML = sound ? "♫︎ <span>Son</span>" : "♪︎ <span>Muet</span>"; };
   $("restartButton").onclick = () => {
     if (confirm("Recommencer l'aventure depuis le début ?")) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); }
   };
