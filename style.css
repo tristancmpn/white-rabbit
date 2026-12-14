@@ -233,7 +233,7 @@ button{font-family:inherit}
   .scene-heading h2{font-size:23px}
   .scene-subtitle{margin-top:4px;font-size:13px}
   .game-layout{display:flex;flex-direction:column;gap:10px}
-  .scene-col,.scene-frame,.holding{width:100%}
+  .scene-col,.scene-frame,.holding,.side-panel{width:100%}
   .side-panel{padding:13px 14px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .panel-block{margin:0;padding:0 0 10px;border:0}
   .panel-block:first-child{grid-column:1/-1;border-bottom:1px solid #e3dbcf;margin-bottom:10px}

@@ -41,4 +41,6 @@ La progression est sauvegardée dans le navigateur ; le bouton ↺ remet tout à
    Plan de table : Chat 1 · Loir 2 · Lapin 3 · Cheval 4.
 4. **Fin** : une enveloppe, deux invitations symboliques (billets à réserver, aucune date, QR décoratif).
 
-Chaque étape propose 3 indices progressifs ; rien ne bloque définitivement.
+Les indices sont désactivés (bloc `hint-block` masqué dans `index.html`, retirer `hidden` pour les remettre).
+
+Après une modification, incrémenter `?v=` sur `style.css` et `script.js` dans `index.html` pour éviter que les téléphones gardent l'ancienne version en cache.
