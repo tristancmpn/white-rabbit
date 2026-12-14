@@ -1,56 +1,43 @@
-# THE WHITE RABBIT — A little adventure for Leticia
+# The White Rabbit
 
-Un mini jeu d'aventure point-and-click romantique, conçu en HTML, CSS et JavaScript natifs.
+Petit jeu point-and-click d'anniversaire (HTML, CSS, JavaScript, sans dépendance).
+En ligne : https://tristancmpn.github.io/white-rabbit/
 
-## Lancer le jeu en local
+## Lancer en local
 
-1. Décompresser le dossier.
-2. Ouvrir `index.html` dans un navigateur récent (Chrome, Firefox, Safari ou Edge).
-3. Pour un aperçu local plus fiable, lancer un petit serveur depuis ce dossier :
+```bash
+python3 -m http.server 8765
+```
 
-   ```bash
-   python3 -m http.server 8000
-   ```
+Puis ouvrir http://localhost:8765 (ou, sur un téléphone du même Wi-Fi, `http://<IP-du-Mac>:8765`).
 
-   Puis ouvrir http://localhost:8000.
+## Publier
 
-Aucune dépendance, aucun compte et aucun serveur applicatif ne sont nécessaires.
+Le dépôt est servi par GitHub Pages depuis la branche `main` (dossier racine).
+Chaque `git push` met le site à jour en une minute environ.
 
-## Publier gratuitement avec GitHub Pages
+## Personnaliser (dans `script.js`, tout en haut)
 
-1. Créer un dépôt GitHub (par exemple `jeu-leticia`).
-2. Ajouter tous les fichiers du dossier à la racine du dépôt.
-3. Dans **Settings → Pages**, choisir **Deploy from a branch**.
-4. Sélectionner la branche `main` et le dossier `/ (root)`, puis enregistrer.
-5. GitHub fournira une adresse publique à partager sur WhatsApp.
+- `LETTER` : la lettre. Les premières lettres des lignes forment **SUIS LE LAPIN** — garde cet ordre.
+  Remplace les passages entre `[crochets]` (ils apparaissent surlignés en rose tant qu'ils ne sont pas remplacés).
+- `SIGNATURE` : la signature de la lettre.
+- `TICKETS` et `HOLDER` : textes des deux invitations (Shanghai / Hong Kong).
+- Le message final est dans `index.html` (`.final-love`, `.final-signoff`).
 
-## Personnalisation
+## Raccourcis de test
 
-- **Lettre :** modifier le tableau `letter` au début de `script.js`. Conserver les initiales dans cet ordre pour garder l'acrostiche `SUISLELAPIN` (espaces ignorés).
-- **Billets :** modifier les intitulés, le texte et les couleurs dans la section `#ticketsReveal` de `index.html` et dans `style.css`.
-- **Texte final :** modifier `.final-love` et `.final-signoff` dans `index.html`.
-- **Couleurs :** les variables principales se trouvent au début de `style.css`.
+Ajouter à l'adresse : `#test-scene-1`, `#test-scene-2`, `#test-scene-3` ou `#test-final`.
+La progression est sauvegardée dans le navigateur ; le bouton ↺ remet tout à zéro.
 
-## Énigmes et solutions (spoilers)
+## Solutions (spoilers)
 
-1. **La pièce de l'horloger :** la note donne 08 h 20. Entrer `0820` sur l'horloge. La clé ouvre l'armoire.
-2. **Le journal mystérieux :** le code `GZHHV` utilise l'alphabet miroir (Atbash). Il donne `TASSE`.
-3. **Le goûter étrange :** la comptine indique Chat → Lapin → Horloger.
+1. **La pièce de l'horloger** — tiroir de la table → lentille. Lentille sur le tableau → la montre du lapin indique 6 h.
+   Régler l'horloge sur 6 h 00 → clé. Clé sur l'armoire → journal + sucre → suivre le lapin.
+2. **Le bureau des mystères** (Gravity Falls) — le journal est écrit en symboles.
+   Correspondances : coin déchiré (D, E, R), livre ATLAS sur l'étagère (A, T, L), article GNOME sur le liège (G, N), le I se déduit.
+   Message : DERRIÈRE LE TRIANGLE → toucher le tableau triangulaire.
+3. **Le goûter étrange** (Alice + BoJack) — réunir les 4 cartons : table (Lapin), tableau au sourire (Chat), télé « Cheval de Famille » (Cheval), sucre dans la théière (Loir).
+   Plan de table : Chat 1 · Loir 2 · Lapin 3 · Cheval 4.
+4. **Fin** — une enveloppe, deux invitations symboliques (billets à réserver, aucune date, QR décoratif).
 
-Trois niveaux d'indices progressifs sont disponibles à chaque étape. Les énigmes ne reposent pas sur un compte à rebours.
-
-## Contenu des invitations Disney
-
-Les deux cartes sont des **invitations symboliques** pour deux journées à partager :
-- Shanghai Disneyland
-- Hong Kong Disneyland
-
-Elles indiquent clairement « Invitation – billet à réserver ». Les motifs QR sont décoratifs et non fonctionnels ; aucune date ni réservation n'est inventée.
-
-## Notes techniques
-
-- Mise en page responsive, pensée d'abord pour les écrans mobiles.
-- Interactions accessibles par boutons et zones cliquables.
-- Aucun stockage personnel ni collecte de données.
-- Les sons sont générés localement par le navigateur et peuvent être coupés.
-- Les polices distantes sont une amélioration esthétique ; le jeu reste jouable si elles ne chargent pas.
+Chaque étape propose 3 indices progressifs ; rien ne bloque définitivement.

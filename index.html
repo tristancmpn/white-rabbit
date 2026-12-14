@@ -4,11 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eee8dc">
-  <meta name="description" content="Une petite aventure mystérieuse pour Leticia.">
-  <title>The White Rabbit — A little adventure for Leticia</title>
+  <meta name="description" content="Une petite aventure mystérieuse.">
+  <meta property="og:title" content="The White Rabbit">
+  <meta property="og:description" content="Il paraît qu'un lapin blanc est très en retard…">
+  <title>The White Rabbit</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Symboles SVG réutilisés partout (lapin, filtre « trait dessiné à la main ») -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+      </filter>
+      <symbol id="rabbit" viewBox="0 0 180 260">
+        <g stroke="#6f685c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#fbf8f0" d="M66 92C43 44 49 2 69 5c20 3 19 52 17 85M103 89c-5-53 10-91 29-83 19 8 4 58-10 91"/>
+          <path fill="#ecd3d2" stroke="none" d="M65 70C58 36 61 14 68 13c9 1 11 33 11 60M112 70c0-34 10-57 17-54 9 4-2 37-11 60"/>
+          <ellipse cx="91" cy="111" rx="48" ry="43" fill="#fbf8f0"/>
+          <ellipse cx="75" cy="109" rx="4" ry="5.5" fill="#4b473f" stroke="none"/>
+          <ellipse cx="107" cy="109" rx="4" ry="5.5" fill="#4b473f" stroke="none"/>
+          <circle cx="76.5" cy="107" r="1.3" fill="#fff" stroke="none"/><circle cx="108.5" cy="107" r="1.3" fill="#fff" stroke="none"/>
+          <ellipse cx="64" cy="122" rx="7" ry="4" fill="#efcfcf" stroke="none"/><ellipse cx="118" cy="122" rx="7" ry="4" fill="#efcfcf" stroke="none"/>
+          <path d="M87 124q4-5 8 0q-4 7-8 0" fill="#c58d91"/>
+          <path d="M91 130q-7 9-14 3m14-3q7 9 14 3" fill="none"/>
+          <path fill="#fbf8f0" d="M48 154q43-22 85 0l8 79q-48 24-99 0z"/>
+          <path fill="#9a9883" d="M73 151l18 13 19-13 9 78H64z"/>
+          <circle cx="91" cy="185" r="2.5" fill="#e7d8b8" stroke="none"/><circle cx="91" cy="203" r="2.5" fill="#e7d8b8" stroke="none"/>
+          <path d="M100 196q14 2 14-13" fill="none" stroke="#b39a69" stroke-width="2"/>
+          <circle cx="114" cy="183" r="12" fill="#e7d8b8" stroke="#a88f5f"/>
+          <path d="M114 176v7l5 3" fill="none" stroke="#7c6a4a" stroke-width="2"/>
+          <path fill="#fbf8f0" d="M60 232q-12 14 8 16h20q6-10-6-16zM98 232q-6 14 14 16h18q12-4-2-16z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
   <main id="game" class="game-shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark">✳</span><span>THE WHITE RABBIT</span></div>
@@ -18,14 +50,11 @@
       </div>
     </header>
 
+    <!-- ACCUEIL -->
     <section id="startScreen" class="start-screen">
       <div class="start-art" aria-hidden="true">
         <div class="moon"></div><div class="start-window"></div>
-        <div class="start-rabbit">
-          <div class="rabbit-ear ear-one"></div><div class="rabbit-ear ear-two"></div>
-          <div class="rabbit-head"><i></i><b></b><span></span></div>
-          <div class="rabbit-body"><div class="rabbit-vest"></div><div class="pocket-watch"></div></div>
-        </div>
+        <svg class="start-rabbit-svg" viewBox="0 0 180 260"><use href="#rabbit"/></svg>
         <div class="start-plant plant-a">♧</div><div class="start-plant plant-b">♧</div>
       </div>
       <div class="start-copy">
@@ -33,103 +62,79 @@
         <h1>Leticia<span>.</span></h1>
         <p class="start-subtitle">Il paraît qu'un lapin blanc est très en retard…<br>Et qu'il a quelque chose à te montrer.</p>
         <button class="primary-button" id="beginButton">Commencer l'aventure <span>→</span></button>
-        <p class="tiny-note">Un petit voyage à explorer à ton rythme · ~10 min</p>
+        <button class="text-button resume-button hidden" id="resumeButton">Reprendre là où tu t'étais arrêtée <span>↗</span></button>
+        <p class="tiny-note">À explorer à ton rythme · ~10 min · le son est conseillé</p>
       </div>
       <div class="start-foot">UNE HISTOIRE À DEUX, MÊME QUAND ON JOUE SEULE.</div>
     </section>
 
+    <!-- LETTRE -->
     <section id="letterScreen" class="letter-screen hidden">
       <div class="letter-paper">
         <div class="paper-stamp">✳</div>
         <p class="eyebrow">QUELQUES MOTS POUR TOI</p>
         <h2>Ma Leticia,</h2>
         <div id="letterLines" class="letter-lines"></div>
-        <p class="letter-signature">Je t'aime. <span>♡</span></p>
-        <p class="letter-personalize">[Tu peux remplacer ici les phrases par vos propres souvenirs.]</p>
+        <p class="letter-signature" id="letterSignature"></p>
         <button class="primary-button" id="letterContinue">J'ai terminé ma lecture <span>→</span></button>
       </div>
-      <div class="letter-rabbit-hint hidden" id="rabbitHint">
-        <div class="tiny-rabbit">🐇</div><p>Un mouvement attire ton regard…</p>
+      <div class="letter-rabbit hidden" id="letterRabbit">
+        <div class="speech" id="letterSpeech">Oh là là ! Je vais être en retard !</div>
+        <svg viewBox="0 0 180 260"><use href="#rabbit"/></svg>
       </div>
+      <button class="primary-button follow-button hidden" id="followButton">Suivre le lapin <span>→</span></button>
     </section>
 
+    <!-- JEU -->
     <section id="playScreen" class="play-screen hidden">
       <div class="scene-heading">
-        <div><p class="eyebrow" id="chapterLabel">CHAPITRE I</p><h2 id="sceneTitle">La pièce de l'horloger</h2></div>
-        <p class="scene-subtitle" id="sceneSubtitle">Le temps semble s'être arrêté ici.</p>
+        <div><p class="eyebrow" id="chapterLabel">CHAPITRE I</p><h2 id="sceneTitle"></h2></div>
+        <p class="scene-subtitle" id="sceneSubtitle"></p>
       </div>
       <div class="game-layout">
-        <div class="scene-frame" id="sceneFrame">
-          <div class="scene-art" id="sceneArt"></div>
-          <div class="scene-caption" id="sceneCaption">Tout semble attendre quelque chose.</div>
-          <div class="rabbit-visitor hidden" id="rabbitVisitor" aria-label="Lapin blanc">
-            <div class="rv-ear e1"></div><div class="rv-ear e2"></div><div class="rv-head"><i></i><b></b><span></span></div>
-            <div class="rv-body"><div class="rv-vest"></div><div class="rv-watch"></div></div>
+        <div class="scene-col">
+          <div class="scene-frame" id="sceneFrame">
+            <div class="scene-art" id="sceneArt"></div>
+            <div class="scene-caption" id="sceneCaption"></div>
+            <div class="toast hidden" id="toast"></div>
           </div>
-          <div class="hotspots" id="hotspots"></div>
-          <div class="scene-flash" id="sceneFlash"></div>
+          <div class="holding hidden" id="holding"><span id="holdingText"></span><button id="holdingCancel" class="text-button">Ranger</button></div>
         </div>
         <aside class="side-panel">
           <div class="panel-block">
             <p class="panel-label">CARNET DE VOYAGE</p>
-            <p class="objective" id="objectiveText">Trouve ce qui retient le temps prisonnier.</p>
+            <p class="objective" id="objectiveText"></p>
           </div>
           <div class="panel-block">
             <div class="inventory-heading"><p class="panel-label">INVENTAIRE</p><span id="inventoryCount">0 objet</span></div>
-            <div class="inventory" id="inventory"><p class="empty-inventory">Tes poches sont encore vides.</p></div>
-            <p class="inventory-help">Sélectionne un objet, puis touche un élément du décor pour l'utiliser.</p>
+            <div class="inventory" id="inventory"></div>
+            <p class="inventory-help">Touche un objet pour le prendre en main, puis touche un élément du décor.</p>
           </div>
           <div class="panel-block hint-block">
             <p class="panel-label">UN PETIT COUP DE PATTE ?</p>
             <p class="hint-text" id="hintText">Le lapin n'a pas l'air d'aimer attendre.</p>
             <button class="text-button" id="hintButton">Demander un indice <span>↗</span></button>
           </div>
-          <div class="panel-bottom"><span class="rabbit-dot">●</span> Clique sur les objets pour les examiner.</div>
+          <div class="panel-bottom"><span class="rabbit-dot">●</span> Les petites étoiles ✦ signalent ce que tu n'as pas encore examiné.</div>
         </aside>
       </div>
-      <div class="mobile-inventory" id="mobileInventory"></div>
     </section>
 
+    <!-- FIN -->
     <section id="finalScreen" class="final-screen hidden">
-      <div class="final-note">
-        <p class="eyebrow">TU ES ARRIVÉE AU BOUT DU VOYAGE</p>
-        <h2>Il ne reste plus<br>qu'une chose…</h2>
-        <p>Le lapin a laissé quelque chose pour toi.</p>
-      </div>
       <div class="envelope-stage" id="envelopeStage">
         <button class="envelope" id="envelopeButton" aria-label="Ouvrir l'enveloppe">
-          <span class="envelope-back"></span><span class="envelope-letter"></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-letter"><i></i><i></i></span>
           <span class="envelope-front"></span><span class="envelope-flap"></span>
-          <span class="envelope-seal">♡</span>
+          <span class="envelope-seal">L</span>
         </button>
-        <p class="envelope-instruction" id="envelopeInstruction">Une enveloppe. Rien d'autre. Elle est pour toi.</p>
+        <p class="envelope-instruction" id="envelopeInstruction">Pour toi.</p>
       </div>
       <div class="tickets-reveal hidden" id="ticketsReveal">
-        <p class="eyebrow">SURPRISE, MON AMOUR</p>
-        <h2>Deux destinations.<br>Une aventure à deux.</h2>
-        <div class="ticket-stack">
-          <article class="ticket ticket-shanghai">
-            <div class="ticket-main">
-              <div class="ticket-kicker">INVITATION PRIVÉE · DESTINATION 01</div>
-              <div class="ticket-logo">✧ <span>DISNEY</span></div>
-              <h3>Shanghai<br><em>Disneyland</em></h3>
-              <p>Une journée magique ensemble.</p>
-              <div class="ticket-meta"><span>ADMIT TWO · 2 PERSONNES</span><span>DATE : À DÉFINIR ENSEMBLE</span></div>
-            </div>
-            <div class="ticket-stub"><div class="stub-stars">✦ ✧ ✦</div><div class="fake-qr" aria-label="QR décoratif non fonctionnel"></div><small>INVITATION<br>À RÉSERVER</small><b>SHDL · 01</b></div>
-          </article>
-          <article class="ticket ticket-hongkong">
-            <div class="ticket-main">
-              <div class="ticket-kicker">INVITATION PRIVÉE · DESTINATION 02</div>
-              <div class="ticket-logo">✧ <span>DISNEY</span></div>
-              <h3>Hong Kong<br><em>Disneyland</em></h3>
-              <p>Une autre journée magique, rien qu'à nous.</p>
-              <div class="ticket-meta"><span>ADMIT TWO · 2 PERSONNES</span><span>DATE : À DÉFINIR ENSEMBLE</span></div>
-            </div>
-            <div class="ticket-stub"><div class="stub-stars">✧ ✦ ✧</div><div class="fake-qr" aria-label="QR décoratif non fonctionnel"></div><small>INVITATION<br>À RÉSERVER</small><b>HKDL · 02</b></div>
-          </article>
-        </div>
-        <p class="ticket-disclaimer">Ces billets sont des invitations symboliques personnalisées. Les entrées seront à réserver ensemble ; aucune date n'est fixée.</p>
+        <p class="eyebrow">JOYEUX ANNIVERSAIRE</p>
+        <div class="ticket-stack" id="ticketStack"></div>
+        <p class="ticket-disclaimer">Invitations symboliques : les billets seront à réserver ensemble. Aucune date n'est fixée — on la choisira à deux.</p>
         <p class="final-love">Deux parcs, deux journées, mille souvenirs à créer…<br>et surtout, toi et moi. <span>♡</span></p>
         <p class="final-signoff">Joyeux anniversaire, mon amour.</p>
         <button class="primary-button print-button" id="printButton">Garder un souvenir · Imprimer <span>↗</span></button>
@@ -140,7 +145,7 @@
       <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
         <button class="dialog-close" id="dialogClose" aria-label="Fermer">×</button>
         <p class="eyebrow" id="dialogEyebrow">À OBSERVER</p>
-        <h2 id="dialogTitle">Un détail étrange</h2>
+        <h2 id="dialogTitle"></h2>
         <div id="dialogContent" class="dialog-content"></div>
         <div id="dialogActions" class="dialog-actions"></div>
       </section>
