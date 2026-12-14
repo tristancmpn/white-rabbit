@@ -619,7 +619,7 @@
         ${first ? `<br><br>Sur la télé, un carton de place, un peu froissé :<div class="place-card"><b>Cheval</b><span>${GUESTS.cheval.clue}</span></div>` : ""}`, [], first ? "UN INVITÉ" : "À OBSERVER");
     }
     else if (id === "teapot") {
-      if (!f.loirAwake) modal("La théière", "Elle ronfle. Doucement, régulièrement. Deux petites oreilles rondes dépassent du couvercle.<br><br>Quelqu'un dort là-dedans, et n'a visiblement aucune intention de se réveiller… à moins d'une bonne raison.", S.inv.includes("sugar") ? [{ label: "Lui offrir le sucre", primary: true, run: () => { useItem("sugar", "teapot"); refresh(); } }, { label: "Le laisser dormir" }] : []);
+      if (!f.loirAwake) modal("La théière", "Elle ronfle. Doucement, régulièrement. Deux petites oreilles rondes dépassent du couvercle.<br><br>Quelqu'un dort là-dedans, et n'a visiblement aucune intention de se réveiller… à moins d'une bonne raison.");
       else modal("La théière", "Le loir y est retourné. Il dort, mais d'un sommeil satisfait.");
     }
     else if (id === "table") {
