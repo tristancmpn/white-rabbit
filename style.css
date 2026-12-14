@@ -291,3 +291,8 @@ button{font-family:inherit}
 .start-screen{padding-bottom:50px}
 .nw{white-space:nowrap}
 .love-more{font-style:italic;margin:14px 0 0;color:#a46f75}
+.letter-rabbit{cursor:pointer}
+.letter-rabbit svg{animation:lookwatch 2.6s .9s ease-in-out infinite}
+.letter-rabbit:not(.run):after{content:"";position:absolute;left:22%;right:22%;bottom:30%;top:35%;border-radius:50%;box-shadow:0 0 0 0 #c58d9188;animation:callme 2s 1.5s infinite;pointer-events:none}
+.letter-rabbit.run svg{animation:none}
+@keyframes callme{0%{box-shadow:0 0 0 0 #c58d9177}70%{box-shadow:0 0 0 22px #c58d9100}100%{box-shadow:0 0 0 0 #c58d9100}}

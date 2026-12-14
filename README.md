@@ -32,6 +32,7 @@ La progression est sauvegardée dans le navigateur ; le bouton ↺ remet tout à
 
 ## Solutions (spoilers)
 
+0. **La lettre** : après « J'ai terminé ma lecture », le lapin apparaît. Le toucher, puis donner le mot de passe **SUIS LE LAPIN** (l'acrostiche ; espaces, accents et majuscules ignorés).
 1. **La pièce de l'horloger** : tiroir de la table → lentille. Lentille sur le tableau → la montre du lapin indique 6 h.
    Régler l'horloge sur 6 h 00 → clé. Clé sur l'armoire → journal + sucre → suivre le lapin.
 2. **Le bureau des mystères** (Gravity Falls) : le journal est écrit en symboles.

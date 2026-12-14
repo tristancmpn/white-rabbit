@@ -8,7 +8,7 @@
   <meta property="og:title" content="The White Rabbit">
   <meta property="og:description" content="Il paraît qu'un lapin blanc est très en retard…">
   <title>The White Rabbit</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <!-- Symboles SVG réutilisés partout (lapin, filtre « trait dessiné à la main ») -->
@@ -76,11 +76,10 @@
         <p class="letter-signature" id="letterSignature"></p>
         <button class="primary-button" id="letterContinue">J'ai terminé ma lecture <span>→</span></button>
       </div>
-      <div class="letter-rabbit hidden" id="letterRabbit">
+      <div class="letter-rabbit hidden" id="letterRabbit" role="button" tabindex="0" aria-label="Le lapin blanc">
         <div class="speech" id="letterSpeech">Oh là là ! Je vais être en retard !</div>
         <svg viewBox="0 0 180 260"><use href="#rabbit"/></svg>
       </div>
-      <button class="primary-button follow-button hidden" id="followButton">Suivre le lapin <span>→</span></button>
     </section>
 
     <!-- JEU -->
@@ -147,6 +146,6 @@
       </section>
     </div>
   </main>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

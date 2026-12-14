@@ -739,7 +739,7 @@
     $("letterLines").innerHTML = LETTER.map(l => `<p class="letter-line">${l.replace("({{liste}})", '<span class="nw">(<button class="love-link" id="loveLink">en voici quelques-unes</button>)</span>').replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</p>`).join("");
     $("loveLink").onclick = () => modal("Ce que j'aime chez toi", `<ul class="love-list">${LOVE_LIST.map(x => `<li>${x.replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</li>`).join("")}</ul><p class="love-more">${LOVE_MORE}</p>`, [{ label: "Revenir à la lettre", primary: true }], "UNE PETITE LISTE");
     $("letterSignature").innerHTML = SIGNATURE;
-    $("letterContinue").classList.remove("hidden"); $("letterRabbit").classList.add("hidden"); $("followButton").classList.add("hidden");
+    $("letterContinue").classList.remove("hidden"); $("letterRabbit").classList.add("hidden");
     $("letterRabbit").classList.remove("run");
   }
 
@@ -757,10 +757,38 @@
     $("letterContinue").classList.add("hidden");
     const r = $("letterRabbit"); r.classList.remove("hidden", "run");
     tone(1200, .05); tone(1500, .05, "sine", .04, .08);
-    setTimeout(() => { r.classList.add("run"); tone(900, .08, "sine", .03); }, 2600);
-    setTimeout(() => $("followButton").classList.remove("hidden"), 3300);
+    $("letterSpeech").textContent = "Oh là là ! Je vais être en retard !";
+    clearTimeout(r.tm); r.tm = setTimeout(() => { $("letterSpeech").textContent = "Tu viens, oui ou non ?"; }, 6000);
   };
-  $("followButton").onclick = () => goScene(0);
+  // Le lapin n'emmène que celle qui connaît le mot de passe caché dans la lettre (SUIS LE LAPIN).
+  let pwTries = 0;
+  const normPw = v => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+  $("letterRabbit").onclick = () => {
+    if ($("letterRabbit").classList.contains("run")) return;
+    tone(1200, .05);
+    modal("Le lapin s'arrête", `Il tapote sa montre, l'air pressé :<br><em>« Je n'emmène que ceux qui connaissent le mot de passe. Il était sous tes yeux depuis le début. »</em>
+      <input class="puzzle-input" id="pwInput" maxlength="30" placeholder="LE MOT DE PASSE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <p class="sequence-output" id="pwStatus"></p>`,
+      [{ label: "Répondre", primary: true, keep: true, run: checkPw }, { label: "Relire la lettre" }], "LE LAPIN BLANC");
+    const inp = $("pwInput");
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
+    setTimeout(() => inp.focus(), 50);
+  };
+  function checkPw() {
+    const inp = $("pwInput"); if (!inp) return;
+    if (normPw(inp.value) === "SUISLELAPIN") {
+      closeModal(); chime();
+      clearTimeout($("letterRabbit").tm);
+      $("letterSpeech").textContent = "Enfin ! Suis-moi !";
+      setTimeout(() => { $("letterRabbit").classList.add("run"); tone(900, .08, "sine", .03); }, 700);
+      setTimeout(() => goScene(0), 1800);
+      return;
+    }
+    pwTries++; nope(); inp.value = "";
+    $("pwStatus").textContent = pwTries >= 5 ? "« Regarde la première lettre de chaque ligne… »"
+      : pwTries >= 3 ? "« Ma lettre cache un message. Relis-la autrement. »"
+      : "« Non, non, non ! Ce n'est pas ça. »";
+  }
   $("hintButton").onclick = () => {
     const st = stage(); if (S.hint.stage !== st) S.hint = { stage: st, n: 0 };
     S.hint.n = Math.min(S.hint.n + 1, 3); tone(360, .08); refresh();
