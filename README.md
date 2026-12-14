@@ -21,6 +21,7 @@ Chaque `git push` met le site à jour en une minute environ.
 - `LETTER` : la lettre. Les premières lettres des lignes forment **SUIS LE LAPIN** — garde cet ordre.
   Remplace les passages entre `[crochets]` (ils apparaissent surlignés en rose tant qu'ils ne sont pas remplacés).
 - `SIGNATURE` : la signature de la lettre.
+- `LOVE_LIST` : la liste « ce que j'aime chez toi » qui s'ouvre depuis le lien de la lettre.
 - `TICKETS` et `HOLDER` : textes des deux invitations (Shanghai / Hong Kong).
 - Le message final est dans `index.html` (`.final-love`, `.final-signoff`).
 
@@ -36,7 +37,7 @@ La progression est sauvegardée dans le navigateur ; le bouton ↺ remet tout à
 2. **Le bureau des mystères** (Gravity Falls) — le journal est écrit en symboles.
    Correspondances : coin déchiré (D, E, R), livre ATLAS sur l'étagère (A, T, L), article GNOME sur le liège (G, N), le I se déduit.
    Message : DERRIÈRE LE TRIANGLE → toucher le tableau triangulaire.
-3. **Le goûter étrange** (Alice + BoJack) — réunir les 4 cartons : table (Lapin), tableau au sourire (Chat), télé « Cheval de Famille » (Cheval), sucre dans la théière (Loir).
+3. **Le goûter étrange** (Alice + BoJack) — réunir les 4 cartons : table (Lapin), tableau au sourire (Chat), télé « Horsin' Around » (Cheval), sucre dans la théière (Loir).
    Plan de table : Chat 1 · Loir 2 · Lapin 3 · Cheval 4.
 4. **Fin** — une enveloppe, deux invitations symboliques (billets à réserver, aucune date, QR décoratif).
 

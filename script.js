@@ -10,10 +10,10 @@
      Remplace les passages entre [crochets] par vos vrais souvenirs.
      ===================================================================== */
   const LETTER = [
-    "Si tu lis ces mots, c'est que ton anniversaire est enfin arrivé — et que j'ai réussi à garder un secret presque jusqu'au bout.",
+    "Si tu lis ces mots, c'est que ton anniversaire est enfin arrivé, et que j'ai réussi à garder un secret presque jusqu'au bout.",
     "Une année de plus pour toi, et pour moi une nouvelle excuse pour te dire à quel point je t'aime.",
-    "Il y a mille choses que j'aime chez toi : [ta façon de …], [ton rire quand …], et toutes celles que je découvre encore.",
-    "Souvent, je repense à [un souvenir à nous], et je souris tout seul comme un idiot.",
+    "Il y a tant de choses que j'aime chez toi ({{liste}}), et toutes celles que je découvre encore.",
+    "Souvent, je pense à quand on vivra ensemble avec tous nos animaux, et je souris tout seul comme un idiot.",
     "Les jours avec toi ressemblent à un dessin animé : un peu fous, très doux, toujours un peu magiques.",
     "Et comme tu mérites un peu de magie, je t'ai préparé quelque chose.",
     "Le chemin ne sera pas tout à fait droit : il y aura des horloges, des secrets, et peut-être un chat.",
@@ -23,6 +23,12 @@
     "N'aie pas peur de le suivre : au bout, c'est moi qui t'attends."
   ];
   const SIGNATURE = "Je t'aime. <span>♡</span>";
+  // La liste qui s'ouvre quand on touche le lien dans la lettre.
+  const LOVE_LIST = [
+    "[à compléter]",
+    "[à compléter]",
+    "[à compléter]"
+  ];
 
   const TICKETS = [
     { id: "SH", cls: "ticket-sh", kicker: "DESTINATION 01", park: "Shanghai", sub: "Disneyland", local: "上海迪士尼乐园",
@@ -124,7 +130,7 @@
     });
     const c = $("inventory").querySelector("[data-cards]"); if (c) c.onclick = showCards;
     $("holding").classList.toggle("hidden", !S.sel);
-    if (S.sel) $("holdingText").innerHTML = `En main : <b>${ITEMS[S.sel].name}</b> — touche un élément du décor.`;
+    if (S.sel) $("holdingText").innerHTML = `En main : <b>${ITEMS[S.sel].name}</b>. Touche un élément du décor.`;
   }
   function showCards() {
     modal("Les cartons de place", S.cards.map(id => `<div class="place-card"><b>${GUESTS[id].name}</b><span>${GUESTS[id].clue}</span></div>`).join(""), [], "INVITÉS");
@@ -140,7 +146,7 @@
     let ticks = "";
     for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ticks += `<path d="M${cx + Math.sin(a) * r * .86} ${cy - Math.cos(a) * r * .86}L${cx + Math.sin(a) * r * .96} ${cy - Math.cos(a) * r * .96}" stroke="#6d604c" stroke-width="${i % 3 ? 1 : 2}"/>`; }
     const fs = r * .2;
-    const nums = numerals ? `<g font-family="Playfair Display,serif" font-size="${fs}" fill="#6d604c" text-anchor="middle">
+    const nums = numerals ? `<g font-family="IM Fell English,serif" font-size="${fs}" fill="#6d604c" text-anchor="middle">
       <text x="${cx}" y="${cy - r * .58}">XII</text><text x="${cx + r * .64}" y="${cy + fs * .35}">III</text>
       <text x="${cx}" y="${cy + r * .74}">VI</text><text x="${cx - r * .64}" y="${cy + fs * .35}">IX</text></g>` : "";
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f1e8d4" stroke="#5b5346" stroke-width="1.6"/>${ticks}${nums}
@@ -211,7 +217,7 @@
         <circle cx="11" cy="14" r="9" fill="#d5cdbd" ${INK} stroke-width="1.8"/>
         <path d="M6 13q2 2 4 0M13 13q2 2 4 0" fill="none" stroke="#5b5346" stroke-width="1.2"/>
         <path d="M11 17v.5" stroke="#c58d91" stroke-width="2"/>
-        <text x="-6" y="-2" font-size="8" fill="#8a7c63" font-family="DM Mono,monospace" class="zzz">z</text>
+        <text x="-6" y="-2" font-size="8" fill="#8a7c63" font-family="IM Fell English,serif" class="zzz">z</text>
       </g>`;
   }
 
@@ -252,7 +258,7 @@
       <g transform="translate(292 52) scale(.32)" stroke="#5b5346" stroke-width="3" fill="none">${["G", "N", "O", "M", "E"].map((l, i) => `<path transform="translate(${i * 20} 0)" d="${GLYPHS[l]}"/>`).join("")}</g>
       <path d="M293 66h26M293 70h18" stroke="#b5aa94" stroke-width="1.2"/>
       <rect x="332" y="50" width="24" height="28" fill="#e8e3d2" ${INK} stroke-width="1.2" transform="rotate(5 344 64)"/>
-      <path d="M340 70q4-12 8 0" fill="#9aa08a"/><text x="344" y="62" font-size="9" text-anchor="middle" fill="#5b5346" font-family="Playfair Display,serif">?</text>
+      <path d="M340 70q4-12 8 0" fill="#9aa08a"/><text x="344" y="62" font-size="9" text-anchor="middle" fill="#5b5346" font-family="IM Fell English,serif">?</text>
       <rect x="300" y="82" width="28" height="24" fill="#f3ecd9" ${INK} stroke-width="1.2" transform="rotate(3 314 94)"/>
       <path d="M346 90q14-4 22 10" fill="none" stroke="#5b5346" stroke-width="1.4"/>
       <path d="M307 52L344 54L314 86L362 96" fill="none" stroke="#b5484a" stroke-width="1.2"/>
@@ -265,7 +271,7 @@
         <rect x="170" y="174" width="60" height="24" rx="2" fill="#7a3f3c" ${INK}/>
         <path d="M176 174v24" stroke="#5e302d" stroke-width="2"/>
         <path d="M196 192v-8m3 8v-10m3 10v-11m3 11v-10m3 10v-8m3 8v-6m-15 8q6 4 15 0" fill="none" stroke="#d4b98a" stroke-width="1.2"/>
-        <text x="220" y="190" font-size="9" fill="#d4b98a" font-family="Playfair Display,serif">3</text>
+        <text x="220" y="190" font-size="9" fill="#d4b98a" font-family="IM Fell English,serif">3</text>
       </g>
       <rect x="250" y="186" width="18" height="10" fill="#f3ecd9" ${INK} stroke-width="1.2"/>
       <!-- cochon -->
@@ -294,7 +300,7 @@
     const guests = f.seated ? SEAT_SOLUTION.map((g, i) => guestArt(g, seats[i])).join("") : "";
     const chairs = seats.map(x => `<rect x="${x - 18}" y="116" width="36" height="48" rx="12" fill="#9a8670" ${INK}/><path d="M${x} 128q-6-6-6 0q0 5 6 9q6-4 6-9q0-6-6 0z" fill="#e7c9c6"/>`).join("");
     const cups = seats.map(x => `<path d="M${x - 8} 158h14q0 10-7 10t-7-10zM${x + 6} 160q5 0 3 4" fill="#fbf8f0" ${INK} stroke-width="1.3"/>`).join("");
-    const loir = f.loirAwake ? "" : `<circle cx="131" cy="134" r="4" fill="#b59a7c" ${INK} stroke-width="1.2"/><circle cx="141" cy="134" r="4" fill="#b59a7c" ${INK} stroke-width="1.2"/><text x="152" y="124" font-size="9" fill="#8a7c63" font-family="DM Mono,monospace" class="zzz">z z</text>`;
+    const loir = f.loirAwake ? "" : `<circle cx="131" cy="134" r="4" fill="#b59a7c" ${INK} stroke-width="1.2"/><circle cx="141" cy="134" r="4" fill="#b59a7c" ${INK} stroke-width="1.2"/><text x="152" y="124" font-size="9" fill="#8a7c63" font-family="IM Fell English,serif" class="zzz">z z</text>`;
     return `
       <rect width="400" height="300" fill="#e8ddcb"/>
       <g opacity=".55">${wallStripes(205, "#ecd2cf", 26)}</g>
@@ -398,7 +404,7 @@
     const st = stage();
     $("objectiveText").textContent = OBJECTIVES[st];
     if (S.hint.stage !== st) { S.hint = { stage: st, n: 0 }; }
-    $("hintText").textContent = S.hint.n ? `Indice ${S.hint.n}/3 — ${HINTS[st][S.hint.n - 1]}` : "Le lapin n'a pas l'air d'aimer attendre.";
+    $("hintText").textContent = S.hint.n ? `Indice ${S.hint.n}/3 : ${HINTS[st][S.hint.n - 1]}` : "Le lapin n'a pas l'air d'aimer attendre.";
     $("hintButton").innerHTML = S.hint.n >= 3 ? "Plus d'indice pour cette étape" : "Demander un indice <span>↗</span>";
     $("hintButton").disabled = S.hint.n >= 3;
   }
@@ -566,18 +572,18 @@
   /* ---------- Scène 3 ---------- */
   function examine2(id) {
     const f = S.f;
-    if (id === "clock") modal("La pendule", "Elle indique six heures. Elle indique <em>toujours</em> six heures. Ici, il est éternellement l'heure du thé — ce qui explique la quantité de tasses sales.");
+    if (id === "clock") modal("La pendule", "Elle indique six heures. Elle indique <em>toujours</em> six heures. Ici, il est éternellement l'heure du thé, ce qui explique la quantité de tasses sales.");
     else if (id === "painting") {
       if (!f.chatCard) {
         f.chatCard = true; addCard("chat"); tone(700, .3, "sine", .02); tone(520, .4, "sine", .02, .2);
-        modal("Le tableau au sourire", "Un sourire flotte dans le cadre, tout seul. Puis, petit à petit, un chat apparaît autour — et te regarde d'un air entendu.<br><br>Il laisse tomber un carton de place, et s'efface à nouveau, en commençant par la queue.<div class=\"place-card\"><b>Chat</b><span>" + GUESTS.chat.clue + "</span></div>", [], "UN INVITÉ");
+        modal("Le tableau au sourire", "Un sourire flotte dans le cadre, tout seul. Puis, petit à petit, un chat apparaît autour et te regarde d'un air entendu.<br><br>Il laisse tomber un carton de place, et s'efface à nouveau, en commençant par la queue.<div class=\"place-card\"><b>Chat</b><span>" + GUESTS.chat.clue + "</span></div>", [], "UN INVITÉ");
       } else modal("Le tableau au sourire", "Il ne reste qu'un sourire. Il a l'air très content de lui.");
     }
     else if (id === "tv") {
       const first = !f.chevalCard;
       if (first) { f.chevalCard = true; addCard("cheval"); }
       [392, 440, 494, 440].forEach((fq, i) => tone(fq, .16, "triangle", .025, i * .16));
-      modal("La télévision", `Une vieille télé diffuse le générique d'une sitcom des années 90 : <strong>« Cheval de Famille »</strong>. Le héros, un cheval, fait des blagues à trois enfants. Les rires enregistrés sont très enthousiastes. Le cheval, lui, l'est beaucoup moins.<br><br>Au pied du meuble, une cassette VHS : <em>« L'intégrale. NE PAS parler de la saison 2. »</em>
+      modal("La télévision", `Une vieille télé diffuse le générique d'une sitcom des années 90 : <strong>« Horsin' Around »</strong>. Le héros, un cheval, fait des blagues à trois enfants. Les rires enregistrés sont très enthousiastes. Le cheval, lui, l'est beaucoup moins.<br><br>Au pied du meuble, une cassette VHS : <em>« L'intégrale. NE PAS parler de la saison 2. »</em>
         ${first ? `<br><br>Sur la télé, un carton de place, un peu froissé :<div class="place-card"><b>Cheval</b><span>${GUESTS.cheval.clue}</span></div>` : ""}`, [], first ? "UN INVITÉ" : "À OBSERVER");
     }
     else if (id === "teapot") {
@@ -597,12 +603,11 @@
   function seatPuzzle() {
     const order = ["lapin", "chat", "loir", "cheval"];
     const draw = () => {
-      $("seatRow").innerHTML = S.seats.map((g, i) => `<button class="seat ${g ? "filled" : ""}" data-i="${i}"><small>Place ${i + 1}${i === 1 ? " · théière" : ""}${i === 3 ? " · télé →" : ""}</small><b>${g ? GUESTS[g].name : "—"}</b></button>`).join("");
+      $("seatRow").innerHTML = S.seats.map((g, i) => `<button class="seat ${g ? "filled" : ""}" data-i="${i}"><small>Place ${i + 1}${i === 1 ? " · théière" : ""}${i === 3 ? " · télé →" : ""}</small><b>${g ? GUESTS[g].name : "?"}</b></button>`).join("");
       $("seatRow").querySelectorAll(".seat").forEach(b => b.onclick = () => {
         const i = +b.dataset.i, cur = S.seats[i];
         let next = cur ? order.indexOf(cur) + 1 : 0;
         S.seats[i] = next >= order.length ? null : order[next];
-        if (S.seats[i]) S.seats = S.seats.map((g, j) => (j !== i && g === S.seats[i] ? null : g));
         tick(); draw(); save();
       });
     };
@@ -614,11 +619,10 @@
           closeModal(); S.f.seated = true; chime(); refresh();
           setTimeout(() => [523, 659, 784, 1046, 1318].forEach((fq, i) => tone(fq, .5, "sine", .025, i * .12)), 400);
           cameo({ x: 44, y: 30, w: 12, run: "in", stay: 2600, speech: "Pile à l'heure !" });
-          setTimeout(() => modal("Le goûter peut commencer", "Les tasses tintent toutes seules. Le lapin blanc arrive enfin — en retard, évidemment — s'incline devant toi, et dépose une enveloppe crème sur la table.<br><br>Puis il regarde sa montre, sourit… et disparaît pour de bon.", [{ label: "Prendre l'enveloppe", primary: true, run: goFinal }], "ÉNIGME RÉSOLUE"), 3400);
+          setTimeout(() => modal("Le goûter peut commencer", "Les tasses tintent toutes seules. Le lapin blanc arrive enfin (en retard, évidemment), s'incline devant toi, et dépose une enveloppe crème sur la table.<br><br>Puis il regarde sa montre, sourit… et disparaît pour de bon.", [{ label: "Prendre l'enveloppe", primary: true, run: goFinal }], "ÉNIGME RÉSOLUE"), 3400);
         } else {
           nope();
-          const empty = S.seats.filter(x => !x).length, dup = new Set(S.seats.filter(Boolean)).size !== S.seats.filter(Boolean).length;
-          $("seatStatus").textContent = empty ? "Il reste des places vides." : dup ? "Un invité ne peut pas s'asseoir à deux places à la fois." : "Quelqu'un fait la tête… relis les cartons.";
+          $("seatStatus").textContent = "Quelqu'un fait la tête… relis les cartons.";
         }
       } }, { label: "Fermer" }], "ÉNIGME · L'HEURE DU THÉ");
     draw();
@@ -675,7 +679,7 @@
       <article class="ticket ${t.cls}" style="animation-delay:${.25 + i * .45}s">
         <div class="ticket-main">
           ${castle}
-          <div class="ticket-top"><span>${t.kicker}</span><span class="ticket-badge">INVITATION – BILLET À RÉSERVER</span></div>
+          <div class="ticket-top"><span>${t.kicker}</span><span class="ticket-badge">INVITATION · BILLET À RÉSERVER</span></div>
           <h3>${t.park}<em>${t.sub}</em></h3>
           <p class="ticket-local">${t.local}</p>
           <p class="ticket-line">${t.line}</p>
@@ -699,7 +703,8 @@
      DÉMARRAGE
      ===================================================================== */
   function renderLetter() {
-    $("letterLines").innerHTML = LETTER.map(l => `<p class="letter-line">${l.replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</p>`).join("");
+    $("letterLines").innerHTML = LETTER.map(l => `<p class="letter-line">${l.replace("({{liste}})", '<span class="nw">(<button class="love-link" id="loveLink">en voici quelques-unes</button>)</span>').replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</p>`).join("");
+    $("loveLink").onclick = () => modal("Ce que j'aime chez toi", `<ul class="love-list">${LOVE_LIST.map(x => `<li>${x.replace(/\[(.+?)\]/g, '<mark class="todo">[$1]</mark>')}</li>`).join("")}</ul>`, [{ label: "Revenir à la lettre", primary: true }], "UNE PETITE LISTE");
     $("letterSignature").innerHTML = SIGNATURE;
     $("letterContinue").classList.remove("hidden"); $("letterRabbit").classList.add("hidden"); $("followButton").classList.add("hidden");
     $("letterRabbit").classList.remove("run");
