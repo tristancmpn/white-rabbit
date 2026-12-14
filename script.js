@@ -429,9 +429,8 @@
     $("sceneTitle").textContent = d.title; $("chapterLabel").textContent = d.chapter;
     $("sceneSubtitle").textContent = d.subtitle; $("sceneCaption").textContent = d.caption;
     const spots = d.spots.map(([id, x, y, w, h, label]) => {
-      const unseen = !S.seen[S.scene + id];
       return `<g class="hs" data-hs="${id}" role="button" tabindex="0" aria-label="${label}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>
-        ${unseen ? `<g transform="translate(${x + w - 8} ${y + 8})"><path class="spark" d="M0-5.5L1.4-1.4 5.5 0 1.4 1.4 0 5.5-1.4 1.4-5.5 0-1.4-1.4Z"/></g>` : ""}</g>`;
+</g>`;
     }).join("");
     $("sceneArt").innerHTML = `<svg class="scene-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"><g filter="url(#wobble)">${d.art()}</g><g class="hits">${spots}</g></svg>`;
     const st = stage();

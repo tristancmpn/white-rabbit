@@ -296,3 +296,4 @@ button{font-family:inherit}
 .letter-rabbit:not(.run):after{content:"";position:absolute;left:22%;right:22%;bottom:30%;top:35%;border-radius:50%;box-shadow:0 0 0 0 #c58d9188;animation:callme 2s 1.5s infinite;pointer-events:none}
 .letter-rabbit.run svg{animation:none}
 @keyframes callme{0%{box-shadow:0 0 0 0 #c58d9177}70%{box-shadow:0 0 0 22px #c58d9100}100%{box-shadow:0 0 0 0 #c58d9100}}
+.side-panel .panel-block:nth-child(2){border-bottom:0!important;margin-bottom:0!important;padding-bottom:0!important}
